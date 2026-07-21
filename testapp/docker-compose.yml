@@ -1,0 +1,74 @@
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth
+      - worker
+      - logger
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+  auth:
+    build: ./auth
+    depends_on:
+      - postgres
+      - logger
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 256M
+
+  worker:
+    build: ./worker
+    depends_on:
+      - postgres
+      - logger
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: carbontrack
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: devonly
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+
+  logger:
+    build: ./logger
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+
+  loadgen:
+    build: ./loadgen
+    depends_on:
+      - gateway
+    environment:
+      CONCURRENCY: "10"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+
+volumes:
+  pgdata:

@@ -1,0 +1,42 @@
+services:
+  gateway:
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 512M
+
+  auth:
+    deploy:
+      resources:
+        limits:
+          cpus: "2.00"
+          memory: 512M
+
+  worker:
+    deploy:
+      resources:
+        limits:
+          cpus: "2.00"
+          memory: 1024M
+
+  postgres:
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 1024M
+
+  logger:
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+
+  loadgen:
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 256M
