@@ -1,0 +1,19 @@
+{
+  "name": "carbontrack",
+  "version": "0.1.0",
+  "description": "Measure the carbon footprint of individual Docker microservices in real time",
+  "main": "src/energy-model.js",
+  "bin": {
+    "carbontrack": "./bin/carbontrack.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.0.0"
+  },
+  "license": "MIT"
+}
